@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Management</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 16px; }
+    h1 { color: #1f2937; }
+    form { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    input, button { padding: 8px 12px; font-size: 14px; }
+    button { background: #2563eb; color: #fff; border: none; cursor: pointer; border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #d1d5db; padding: 10px; text-align: left; }
+    th { background: #f3f4f6; }
+  </style>
+</head>
+<body>
+  <h1>Inventory Management System</h1>
+  <form id="itemForm">
+    <input type="text" id="itemName" placeholder="Item name" required />
+    <input type="number" id="itemQty" placeholder="Quantity" min="1" required />
+    <button type="submit">Add Item</button>
+  </form>
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Quantity</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="inventoryBody"></tbody>
+  </table>
+
+  <script>
+    const form = document.getElementById("itemForm");
+    const body = document.getElementById("inventoryBody");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("itemName").value.trim();
+      const qty = document.getElementById("itemQty").value;
+      if (!name || !qty) return;
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${name}</td>
+        <td>${qty}</td>
+        <td><button type="button" onclick="this.closest('tr').remove()">Remove</button></td>
+      `;
+      body.appendChild(tr);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
